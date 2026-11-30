@@ -5,43 +5,63 @@
 # Ghostty bundles Nerd Font symbols, so kitty's symbol_map lines aren't needed.
 font-family = Fira Code
 
-# --- Window ---
-# Tabs live in the titlebar (closest to kitty's hidden titlebar + top tab bar).
-macos-titlebar-style = tabs
+# --- Minimal window ---
+# no titlebar or tab bar (rounded corners stay)
+macos-titlebar-style = hidden
+window-padding-x = 6
+window-padding-y = 4
+# centre the grid so the leftover gap is even
+window-padding-balance = true
+# padding matches the edge colour of the app inside
+window-padding-color = extend
+# no size popup when resizing
+resize-overlay = never
+mouse-hide-while-typing = true
+
+# --- herdr keeps your work, so closing is safe ---
+# no "are you sure?" when closing the window
+confirm-close-surface = false
+quit-after-last-window-closed = true
+# reopen at the same size and position
+window-save-state = always
 window-inherit-working-directory = true
+
+# --- Keys ---
+# for your herdr Option bindings
+macos-option-as-alt = left         
+
+# --- Throwaway shell outside herdr ---
+keybind = global:cmd+grave_accent=toggle_quick_terminal
+
+# --- Remote machines ---
 shell-integration = zsh
+shell-integration-features = ssh-terminfo,ssh-env
 
-# --- Colors: One Half Dark (was kitty/current-theme.conf) ---
-background = #282c34
-foreground = #dcdfe4
-selection-background = #FFFACD
-selection-foreground = #000000
-palette = 0=#282c34
-palette = 1=#e06c75
-palette = 2=#98c379
-palette = 3=#e5c07b
-palette = 4=#61afef
-palette = 5=#c678dd
-palette = 6=#56b6c2
-palette = 7=#dcdfe4
-palette = 8=#5d677a
-palette = 9=#e06c75
-palette = 10=#98c379
-palette = 11=#e5c07b
-palette = 12=#61afef
-palette = 13=#c678dd
-palette = 14=#56b6c2
-palette = 15=#dcdfe4
+# --- Colors ---
+theme = One Dark Two
 
-# --- Keys (kitty "windows" are Ghostty "splits") ---
-# kitty: ctrl+enter new_window_with_cwd (tall/fat layouts) -> split along the longer side
-keybind = ctrl+enter=new_split:auto
-keybind = ctrl+arrow_right=goto_split:next
-keybind = ctrl+arrow_left=goto_split:previous
-keybind = ctrl+arrow_down=next_tab
-keybind = ctrl+arrow_up=previous_tab
-# kitty_mod was ctrl+option
-keybind = ctrl+alt+t=new_tab
-# kitty's next_layout has no equivalent; zoom the current split instead.
-keybind = ctrl+shift+l=toggle_split_zoom
-keybind = ctrl+shift+e=equalize_splits
+# --- Keys ---
+
+# Move between panes
+keybind = cmd+alt+arrow_left=text:\x00h
+keybind = cmd+alt+arrow_down=text:\x00j
+keybind = cmd+alt+arrow_up=text:\x00k
+keybind = cmd+alt+arrow_right=text:\x00l
+
+# Previous/next tab, new tab
+keybind = cmd+alt+shift+arrow_left=text:\x00p
+keybind = cmd+alt+shift+arrow_right=text:\x00n
+keybind = cmd+alt+t=text:\x00c
+keybind = cmd+alt+enter=text:\x00c
+
+# Splits (side by side / stacked)
+keybind = cmd+alt+equal=text:\x00v
+keybind = cmd+alt+minus=text:\x00-
+
+# Previous/next workspace, new workspace
+keybind = cmd+alt+shift+arrow_up=text:\x00K
+keybind = cmd+alt+shift+arrow_down=text:\x00J
+keybind = cmd+alt+shift+enter=text:\x00N
+
+# Toggle sidebar
+keybind = cmd+alt+b=text:\x00b

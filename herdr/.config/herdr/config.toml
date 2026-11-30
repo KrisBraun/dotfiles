@@ -1,0 +1,16 @@
+onboarding = false
+
+[theme]
+name = "one-dark"
+auto_switch = false
+
+[keys]
+prefix = "ctrl+space"
+previous_workspace = "prefix+shift+k"
+next_workspace = "prefix+shift+j"
+
+[ui]
+prompt_new_workspace_name = true
+
+[ui.toast]
+delivery = "herdr"
