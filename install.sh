@@ -7,7 +7,7 @@
 set -uo pipefail
 
 DOT="$HOME/dotfiles"
-STOW_PACKAGES="zsh git ghostty keybindings nvim asdf"
+STOW_PACKAGES="zsh git ghostty herdr keybindings nvim asdf"
 FAILED=""
 
 step() { printf '\n\033[1;34m==> %s\033[0m\n' "$*"; }
