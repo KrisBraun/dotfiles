@@ -5,10 +5,11 @@ Three scripts, run in order around a wipe:
 | When | Script | What it does |
 |---|---|---|
 | Before wiping | `backup.sh` | Saves everything that isn't already in GitHub / iCloud / Google Drive / 1Password to Google Drive, with credentials in an encrypted `secrets.dmg`. |
-| Fresh Mac, first | `install.sh` | Command Line Tools, Homebrew + every app (`Brewfile`), Oh My Zsh + Powerlevel10k, dotfiles via `stow`, asdf runtimes, global CLIs, Claude Code, Dock. |
+| Fresh Mac, first | `install.sh` | Command Line Tools, Homebrew + base apps (`Brewfile`, plus opt-in `Brewfile.plot` / `Brewfile.personal`), Oh My Zsh + Powerlevel10k, dotfiles via `stow`, app prefs, asdf runtimes, global CLIs, Claude Code, Dock. |
 | Fresh Mac, second | `restore.sh` | Credentials, repos (incl. local-only branches and stashes), app settings, launch agents, Claude Code config/memory/plugins. |
 
-Stow packages: `zsh git kitty nvim karabiner zed asdf mackup.cfg`. Secrets never go in this repo:
+Stow packages: `zsh git ghostty keybindings nvim asdf`. App prefs (Amethyst, keyboard shortcuts) live in
+`prefs/` and are loaded with `defaults import`. Secrets never go in this repo:
 they live in `~/.zshrc.local` (sourced by `.zshrc`) and other files that `backup.sh` puts in `secrets.dmg`.
 
 ---
@@ -25,13 +26,12 @@ they live in `~/.zshrc.local` (sourced by `.zshrc`) and other files that `backup
    ```
    It writes to `Google Drive/My Drive/Mac Backup/<computer>-<date>/`.
 3. Save the `secrets.dmg` password in 1Password.
-4. Raycast: Settings → Advanced → **Export**, save the `.rayconfig` into the backup folder.
-5. Wait until Google Drive's menu bar icon shows nothing pending. Then on **another device** open
+4. Wait until Google Drive's menu bar icon shows nothing pending. Then on **another device** open
    drive.google.com and check the folder is there, including `secrets.dmg` and `repos.tsv`.
-6. Make sure you can sign in without this Mac: Apple Account password, 1Password Secret Key / Emergency Kit,
+5. Make sure you can sign in without this Mac: Apple Account password, 1Password Secret Key / Emergency Kit,
    and your phone for 2FA.
-7. Music/TV: Account → Authorizations → **Deauthorize This Computer**.
-8. Optional but tidy: System Settings → [your name] → **Sign Out** (turns off Find My / Activation Lock).
+6. Music/TV: Account → Authorizations → **Deauthorize This Computer**.
+7. Optional but tidy: System Settings → [your name] → **Sign Out** (turns off Find My / Activation Lock).
    Desktop & Documents are in iCloud; when asked, you don't need to keep a local copy.
 
 ## 2. Erase (fully reformat) the drive
@@ -84,8 +84,11 @@ which only Apple can test.
    ```sh
    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/KrisBraun/dotfiles/master/install.sh)"
    ```
-   It pauses once for the Command Line Tools dialog and once so you can sign in to the App Store.
-3. Sign in to 1Password, Google Drive, Chrome profiles, Zen (Firefox Sync), Raycast, Slack and so on.
+   It first asks whether to add the optional Brewfiles (or pass them:
+   `/bin/bash -c "$(curl ...)" -- --plot --personal`), then pauses for the Command Line Tools dialog and,
+   if any App Store apps were chosen, so you can sign in to the App Store.
+3. Sign in to 1Password, Chrome and whatever optional apps you installed. For `restore.sh`, the backup
+   must be reachable: Google Drive (personal Brewfile) or a folder you pass as its argument.
    Wait for Google Drive to show `My Drive/Mac Backup`.
 4. Optionally edit `repos.tsv` in the backup folder: lines starting with `#` are skipped (repos untouched
    for a year start commented out).
@@ -93,14 +96,31 @@ which only Apple can test.
    ```sh
    ~/dotfiles/restore.sh
    ```
-6. Follow the "By hand" list it prints: Raycast import, `pnpm install && pnpm get-env` in each Plot repo,
+6. Follow the "By hand" list it prints: `pnpm install && pnpm get-env` in each Plot repo,
    cloud CLI logins, Android SDK, Xcode.
 
 Restored local-only branches appear as `pre-wipe/<branch>` (`git switch <branch>` picks them up) and stashes
 as `refs/pre-wipe/stash-N` (`git stash apply refs/pre-wipe/stash-0`). Uncommitted work from worktrees is in
 `~/code/.pre-wipe-wip/`.
 
+## Work (corporate) Mac
+
+- Let Rippling finish installing the company apps (Chrome, Slack, Granola, ...) **before** running
+  `install.sh`. It skips any cask whose app is already in `/Applications` and wasn't installed by
+  Homebrew, so the two never fight over an app. Something Rippling pushes later (and that you also
+  installed with brew) needs `brew uninstall --cask <name>` so updates come only from Rippling.
+- Run `install.sh` and answer **no** to both optional Brewfiles. The base `Brewfile` is open-source dev
+  tooling plus 1Password, Ghostty, Amethyst and Claude. Install anything else from
+  `Brewfile.plot` / `Brewfile.personal` one line at a time (`brew install --cask <name>`) once you know
+  it's allowed; prefer the company's Self Service app where it offers the same thing.
+- **Don't run `restore.sh` as-is.** It copies SSH keys, cloud credentials, code-signing identities,
+  `~/.zshrc.local` secrets, Claude Code memory and every repo from the old Mac. On a work Mac, restore
+  only what you need by hand from the backup folder, and generate new SSH keys.
+- Personal file sync (Google Drive, Syncthing) and personal chat apps are the usual policy problems,
+  along with tunnels (`ngrok`, `cloudflared`) and third-party AI tools. They are all opt-in.
+
 ## Keeping it current
 
-`./save.sh` writes `Brewfile.current` (everything installed now) so you can diff it against `Brewfile`
-and add anything new by hand.
+`./save.sh` writes `Brewfile.current` (everything installed now) so you can diff it against the
+Brewfiles and add anything new by hand. To refresh a pref file from this Mac:
+`defaults export com.amethyst.Amethyst ~/dotfiles/prefs/com.amethyst.Amethyst.plist`.

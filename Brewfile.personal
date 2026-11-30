@@ -1,0 +1,94 @@
+# Personal apps. Opt-in: install.sh asks, or `brew bundle --file ~/dotfiles/Brewfile.personal`.
+# Keep these off a corporate Mac unless policy allows them: several sync files to personal
+# accounts or devices, carry personal chats, or send code to third-party AI services.
+
+# --- File sync (moves data off the machine) ---
+cask "google-drive"     # restore.sh reads the backup from here; or pass it a local path instead
+brew "syncthing", restart_service: :changed   # syncs ~/Notes with the phone
+
+# --- Browsers ---
+cask "zen"
+cask "firefox"
+cask "microsoft-edge"
+
+# --- Notes, tasks, launcher ---
+cask "obsidian"
+cask "alfred"           # keeps clipboard history
+cask "superlist"
+cask "sunsama"
+cask "todoist-app"
+
+# --- Chat ---
+cask "discord"
+cask "beeper"           # bridges personal chat accounts through Beeper's servers
+cask "signal"
+
+# --- AI ---
+cask "chatgpt"
+
+# --- Media ---
+cask "obs"
+cask "descript"
+brew "sox"
+brew "yt-dlp"
+
+# --- Utilities ---
+cask "appcleaner"
+cask "caldigit-docking-utility"
+
+# --- Mac App Store (sign in to the App Store first) ---
+mas "Keynote", id: 409183694
+mas "Numbers", id: 409203825
+mas "Pages", id: 409201541
+mas "GarageBand", id: 682658836
+mas "iMovie", id: 408981434
+mas "Irvue", id: 1039633667
+mas "Flow", id: 1423210932
+mas "Session", id: 1521432881
+mas "Color Picker", id: 1545870783
+mas "CrystalFetch", id: 6454431289
+mas "Speedtest", id: 1153157709
+mas "Prime Video", id: 545519333
+
+# --- Legacy (installed before; uncomment if needed) ---
+# brew "postgresql@14", restart_service: true   # had a 281 MB data dir; dev DBs now run in Docker
+# brew "postgresql@15"
+# brew "postgresql@16"
+# brew "mysql@8.0"            # runQL
+# brew "unixodbc"             # runQL
+# brew "python@3.8"           # python comes from asdf
+# brew "python@3.9"
+# brew "python@3.10"
+# brew "python@3.11"
+# brew "openssl@1.1"          # disabled in Homebrew
+# brew "openvpn"
+# brew "easy-rsa"
+# brew "fish"
+# brew "llvm"
+# brew "gcc"
+# brew "bison"
+# brew "re2c"
+# brew "docutils"
+# brew "cookiecutter"
+# brew "wimlib"               # Windows ISO tooling (UTM)
+# brew "mailhog"
+# brew "emacs"
+# brew "unbound"
+# cask "microsoft-office"
+# cask "microsoft-teams"
+# cask "onedrive"
+# cask "adobe-acrobat-reader"
+# cask "beekeeper-studio"
+# cask "popsql"
+# cask "utm"                  # had a 23 GB Windows 11 VM; rebuild with CrystalFetch if needed
+# cask "protonvpn"
+# cask "aws-vpn-client"
+# cask "hubstaff"
+# cask "fellow"
+# cask "twist"
+# cask "raspberry-pi-imager"
+# cask "macsvg"
+# cask "mjml-app"
+
+# Not available via Homebrew/App Store, install by hand if wanted:
+# Logi Tune, Papiers, Kinso, GlidePane, RunQL, Pommedoro, Transformer Lab, Adobe Acrobat DC
