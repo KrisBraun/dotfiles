@@ -22,13 +22,6 @@ id_ed25519*
 .npmrc
 
 # --- Runtime data apps write into stowed (symlinked) folders ---
-# Zed: keep settings/keymap/tasks; ignore conversations, embeddings, prompts db, temp files.
-zed/.config/zed/*
-!zed/.config/zed/settings.json
-!zed/.config/zed/keymap.json
-!zed/.config/zed/tasks.json
-karabiner/.config/karabiner/automatic_backups/
-kitty/.config/kitty/kitty.conf.bak
 fish/.config/fish/functions/
 fish/.config/fish/completions/
 iterm2/.iterm2

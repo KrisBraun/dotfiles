@@ -5,7 +5,7 @@
 # Dock: same apps, same order as before the wipe (skips any app that isn't installed).
 if command -v dockutil >/dev/null; then
   dockutil --remove all --no-restart >/dev/null
-  for app in "Zen" "Zen Browser" "Microsoft Edge" "kitty" "Linear" "Obsidian" "Superlist" "1Password" \
+  for app in "Zen" "Zen Browser" "Microsoft Edge" "Ghostty" "Linear" "Obsidian" "Superlist" "1Password" \
              "HTTPie" "Beeper" "Discord" "Slack"; do
     [ -d "/Applications/$app.app" ] && dockutil --add "/Applications/$app.app" --no-restart >/dev/null
   done

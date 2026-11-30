@@ -13,7 +13,7 @@
 #   repos.tsv               every repo's path, remote and branch, for restore.sh to re-clone
 #   files/home/...          personal folders and loose files that are not in a cloud
 #   files/code-loose.tgz    non-git folders and loose files under ~/code
-#   files/config/...        app settings (Claude Code, Alfred, OBS, Raycast, fonts, launch agents)
+#   files/config/...        app settings (Claude Code, Alfred, OBS, fonts, launch agents)
 #   inventory/              lists of installed apps and tools, for reference
 #   secrets.dmg             AES-256 encrypted image: keys, tokens, credentials, signing identities
 #
@@ -196,7 +196,6 @@ CONFIG=(
   .claude/plugins/installed_plugins.json .claude/plugins/known_marketplaces.json .claude/plugins/config.json
   "Library/Application Support/Alfred"
   "Library/Application Support/obs-studio/basic"
-  .config/raycast/config.json .config/raycast/extensions
   .config/git/ignore
   Library/Fonts
 )
@@ -213,7 +212,6 @@ for c in "${CONFIG[@]}"; do
   mkdir -p "$DEST/files/config/$(dirname "$c")"
   ditto "$HOME/$c" "$DEST/files/config/$c" 2>>"$LOG" || warn "could not copy ~/$c"
 done
-warn "Raycast needs a manual export: Raycast Settings > Advanced > Export, save into $DEST"
 
 # ---------------------------------------------------------------------------
 bold "5/6  Inventory (reference only)"
@@ -284,8 +282,7 @@ if [ $DRY = 0 ]; then
 
 Next:
   1. Save the secrets.dmg password in 1Password.
-  2. Export Raycast settings into this folder (Settings > Advanced > Export).
-  3. Wait until Google Drive shows everything uploaded (menu bar icon: no pending files),
+  2. Wait until Google Drive shows everything uploaded (menu bar icon: no pending files),
      then check the folder on drive.google.com from another device.
 EOF
 fi

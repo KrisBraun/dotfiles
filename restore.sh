@@ -121,7 +121,7 @@ step "3/6  Non-git code folders"
 [ -f "$BK/files/code-loose.tgz" ] && { tar -xzkf "$BK/files/code-loose.tgz" -C "$HOME" 2>/dev/null; echo "  extracted into ~/code"; }
 
 # ---------------------------------------------------------------------------
-step "4/6  App settings (Claude Code config + memory, Alfred, OBS, Raycast, fonts)"
+step "4/6  App settings (Claude Code config + memory, Alfred, OBS, fonts)"
 osascript -e 'quit app "Alfred 5"' 2>/dev/null
 if [ -d "$BK/files/config" ]; then
   ditto "$BK/files/config" "$HOME" && echo "  done" || warn "app settings"
@@ -164,7 +164,6 @@ Personal files (Downloads, Movies, Pictures, notes-vault copies, diagnostics) st
 Copy back only what you want.
 
 By hand:
-  - Raycast: Settings > Advanced > Import the .rayconfig saved in the backup folder.
   - Plot repos, in each of dispatch / nexus / pulse / traction / incite:
         pnpm install && pnpm get-env        (env + signing files come from 1Password)
   - Logins: gh auth login, gcloud auth login && gcloud auth application-default login,

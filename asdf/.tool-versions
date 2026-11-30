@@ -1,6 +1,6 @@
 nodejs 22.14.0
 ruby 3.2.2
-java oracle-21
+java temurin-21.0.13+9.0.LTS
 python 3.12.1
 flutter 3.47.7
 pnpm 10.7.1
