@@ -78,4 +78,5 @@ cask "1password-cli"
 # Google Chrome comes from Rippling (company device management), not Homebrew.
 cask "ghostty"
 cask "amethyst"         # window tiling; needs Accessibility permission, which MDM may block
+cask "multitouch"       # trackpad gestures and window snapping; prefs in prefs/
 cask "claude"
