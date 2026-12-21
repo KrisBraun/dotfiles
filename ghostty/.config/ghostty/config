@@ -31,7 +31,7 @@ window-inherit-working-directory = true
 macos-option-as-alt = left         
 
 # --- Throwaway shell outside herdr ---
-keybind = global:cmd+grave_accent=toggle_quick_terminal
+keybind = global:ctrl+grave_accent=toggle_quick_terminal
 
 # --- Remote machines ---
 shell-integration = zsh

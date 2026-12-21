@@ -8,7 +8,7 @@ Three scripts, run in order around a wipe:
 | Fresh Mac, first | `install.sh` | Command Line Tools, Homebrew + base apps (`Brewfile`, plus opt-in `Brewfile.plot` / `Brewfile.personal`), Oh My Zsh + Powerlevel10k, dotfiles via `stow`, app prefs, asdf runtimes, global CLIs, Claude Code, Dock. |
 | Fresh Mac, second | `restore.sh` | Credentials, repos (incl. local-only branches and stashes), app settings, launch agents, Claude Code config/memory/plugins. |
 
-Stow packages: `zsh git ghostty keybindings nvim asdf`. App prefs (Amethyst, keyboard shortcuts) live in
+Stow packages: `zsh git ghostty herdr keybindings nvim asdf`. App prefs (Amethyst, Multitouch, keyboard shortcuts) live in
 `prefs/` and are loaded with `defaults import`. Secrets never go in this repo:
 they live in `~/.zshrc.local` (sourced by `.zshrc`) and other files that `backup.sh` puts in `secrets.dmg`.
 
@@ -124,3 +124,6 @@ as `refs/pre-wipe/stash-N` (`git stash apply refs/pre-wipe/stash-0`). Uncommitte
 `./save.sh` writes `Brewfile.current` (everything installed now) so you can diff it against the
 Brewfiles and add anything new by hand. To refresh a pref file from this Mac:
 `defaults export com.amethyst.Amethyst ~/dotfiles/prefs/com.amethyst.Amethyst.plist`.
+Multitouch keeps its license (`Paddle-*`, `fld`, `PADDeviceIdentifier`) in its prefs: after exporting
+`com.brassmonkery.Multitouch`, delete those keys plus the `SU*`, `displayCache` and version keys with
+`/usr/libexec/PlistBuddy -c "Delete :<key>"` before committing. Enter the license again on a new Mac.

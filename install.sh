@@ -100,7 +100,7 @@ done
 mkdir -p "$HOME/.config"
 # shellcheck disable=SC2086
 stow -d "$DOT" -t "$HOME" $STOW_PACKAGES || warn "stow (a file is in the way; move it and re-run)"
-# App prefs (Amethyst, keyboard shortcuts). `defaults import` goes through cfprefsd, so no copy/killall.
+# App prefs (Amethyst, Multitouch, keyboard shortcuts). `defaults import` goes through cfprefsd, so no copy/killall.
 # Refresh a file from this Mac with: defaults export <domain> ~/dotfiles/prefs/<domain>.plist
 for p in "$DOT"/prefs/*.plist; do
   defaults import "$(basename "$p" .plist)" "$p" || warn "defaults import $(basename "$p")"
